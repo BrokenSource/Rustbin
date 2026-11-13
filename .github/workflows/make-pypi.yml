@@ -1,12 +1,8 @@
+name: release
 on:
-  workflow_dispatch:
-    inputs:
-      publish:
-        required: true
-        type: boolean
-
-permissions:
-  contents: write
+  push:
+    tags:
+      - "v*"
 
 jobs:
   main:
@@ -14,25 +10,17 @@ jobs:
     runs-on: ubuntu-latest
     environment: release
     permissions:
+      contents: write
       id-token: write
     steps:
-      - uses: actions/checkout@v6
-
-      - name: Setup uv
-        uses: astral-sh/setup-uv@v7
-
-      - name: Setup Rust
-        uses: dtolnay/rust-toolchain@stable
-
-      - name: Make wheels
-        run: uv run hatch_build.py
-
-      - name: Upload wheels
-        uses: actions/upload-artifact@v4
-        with:
-          name: wheels
-          path: dist/*
-
-      - name: Publish wheels
-        if: ${{inputs.publish}}
-        run: uv publish
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.3.3
+      - uses: dtolnay/rust-toolchain@stable
+      - run: uv run hatch_build.py
+      - uses: pypa/gh-action-pypi-publish@release/v1
+      - run: |
+          gh release create "$GITHUB_REF_NAME" \
+            --title "Release $GITHUB_REF_NAME" \
+            --generate-notes \
+            --verify-tag \
+            dist/*.whl
