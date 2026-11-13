@@ -129,7 +129,7 @@ class BuildHook(BuildHookInterface):
         # Skip source distributions
         if (not self.target.triple):
             print("Missing configuration, rustup will not be available")
-            return None
+            return
 
         # Make wheels always platform specific, any py3
         build_data["tag"] = f"py3-none-{self.target.wheel}"
@@ -146,9 +146,9 @@ class BuildHook(BuildHookInterface):
         # Build rust shims
 
         # Build fast shims, chicken and egg problem!
-        subprocess.run(("rustup", "set", "profile", "minimal"))
-        subprocess.run(("rustup", "default", "stable"))
-        subprocess.run(("rustup", "target", "add", self.target.toolch))
+        subprocess.check_call(("rustup", "set", "profile", "minimal"))
+        subprocess.check_call(("rustup", "default", "stable"))
+        subprocess.check_call(("rustup", "target", "add", self.target.toolch))
         subprocess.check_call((
             "cargo", ("zig"*self.target.zig + "build"), "--release",
             "--manifest-path", (Dirs.project/"Cargo.toml"),
