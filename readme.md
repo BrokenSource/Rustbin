@@ -1,5 +1,11 @@
-> [!NOTE]
-> Always check the [repository](https://github.com/BrokenSource/Rustbin) for the latest information.
+> [!WARNING]
+> Archived, consider standard rustup installations!
+>
+> - Forcing package sources is frowned upon, let users chose.
+> - Compatibility issues with multiple rustup assumptions.
+> - Removed from PyPI, beware name squatting.
+>
+> <sup><i>Feel free to fork or use the repository as a reference.</i></sup>
 
 <div align="center">
   <h1>Rustbin</h1>
@@ -7,7 +13,6 @@
   <a href="https://pypi.org/project/rustbin/"><img src="https://img.shields.io/pypi/v/rustbin?label=PyPI&color=blue"></a>
   <a href="https://pypi.org/project/rustbin/"><img src="https://img.shields.io/pypi/dw/rustbin?label=Installs&color=blue"></a>
   <a href="https://github.com/BrokenSource/Rustbin/stargazers/"><img src="https://img.shields.io/github/stars/BrokenSource/Rustbin?label=Stars&style=flat&color=orange"></a>
-  <a href="https://discord.gg/KjqvcYwRHm"><img src="https://img.shields.io/discord/1184696441298485370?label=Discord&style=flat&color=purple"></a>
   <br>
   <br>
 </div>
@@ -31,14 +36,14 @@ $ tree .venv
 
 ## 📦 Installation
 
-Rustbin is available on [PyPI](https://pypi.org/project/rustbin/) and can be added to your `pyproject.toml` or `pip install` directly:
+Rustbin is available on ~~PyPI~~ (removed) and can be added to your `pyproject.toml` or `pip install` directly:
 
 ```toml
 [project]
-dependencies = ["rustbin"]
+dependencies = ["rustbin (deleted)"]
 ```
 
-Versioning of the [package](https://pypi.org/project/rustbin/#history) will follow:
+Versioning of the package will follow:
 
 - Same as [rustup](https://github.com/rust-lang/rustup/tags), without rushes to match all upstream releases (at least a month stable).
 - Broken releases might be deleted and re-uploaded as 'post' within a week, if needed.
